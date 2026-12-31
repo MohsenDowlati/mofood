@@ -29,4 +29,52 @@ public final class Money {
     public static Money of(BigDecimal amount) {
         return new Money(amount,DEFAULT_CURRENCY);
     }
+
+    public Money add(Money money) {
+        checkSameCurrency(money);
+        return new Money(this.amount.add(money.amount),this.currency);
+    }
+
+    public Money multiply(int factor) {
+        if (factor < 0)
+            throw new IllegalArgumentException("factor cannot be negative");
+        return new Money(this.amount.multiply(BigDecimal.valueOf(factor)),this.currency);
+    }
+
+    public boolean isGreaterThan(Money money) {
+        checkSameCurrency(money);
+        return this.amount.compareTo(money.amount) > 0;
+    }
+
+    private void checkSameCurrency(Money money) {
+        Objects.requireNonNull(money, "money operand cannot be null");
+        if (!this.currency.equals(money.currency))
+            throw new IllegalArgumentException("Currency mismatch: " + this.currency + " vs " + money.currency);
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public Currency getCurrency() {
+        return currency;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this==o) return true;
+        if (!(o instanceof Money)) return false;
+        Money money = (Money) o;
+        return amount.compareTo(money.amount) == 0 && Objects.equals(currency,money.currency);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amount.stripTrailingZeros(), currency);
+    }
+
+    @Override
+    public String toString() {
+        return currency.getSymbol()+" "+amount.toPlainString();
+    }
 }
