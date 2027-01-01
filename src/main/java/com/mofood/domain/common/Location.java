@@ -46,11 +46,10 @@ public final class Location {
     private static final String DEFAULT_ADDRESS = "";
 
 
-    private final String address;
+    private String address = DEFAULT_ADDRESS;
     private final Coordinate coordinate;
 
     public Location(String address, double longitude, double latitude) {
-        Objects.requireNonNull(address, "address cannot be null");
         coordinate = new Coordinate(latitude,longitude);
         this.address = address;
 
