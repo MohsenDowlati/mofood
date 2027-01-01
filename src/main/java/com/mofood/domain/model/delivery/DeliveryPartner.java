@@ -12,13 +12,15 @@ public class DeliveryPartner {
     private volatile Location liveLocation;
     private final AtomicReference<PartnerStatus> status;
 
-    public DeliveryPartner(String id, String name, double rating, Location liveLocation, AtomicReference<PartnerStatus> status) {
+    public DeliveryPartner(String id, String name, double rating, Location liveLocation) {
         this.id = Objects.requireNonNull(id, "Partner ID cannot be null");
         this.name = Objects.requireNonNull(name, "Partner Name cannot be null");
         this.rating = rating;
         this.liveLocation = Objects.requireNonNull(liveLocation, "Location cannot be null");
         this.status = new AtomicReference<>(PartnerStatus.AVAILABLE);
     }
+
+
 
     public boolean tryAssign() {
         return status.compareAndSet(PartnerStatus.AVAILABLE, PartnerStatus.ASSIGNED);
