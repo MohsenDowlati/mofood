@@ -18,10 +18,10 @@ class ConcurrentDriverMatchingTest {
     @Test
     void testSinglePartnerNeverDoubleAssigned() throws InterruptedException {
         NearestPartnerStrategy strategy = new NearestPartnerStrategy();
-        Location restaurantLoc = new Location(40.7128, -74.0060);
+        Location restaurantLoc = new Location( "",40.7128, -74.0060 );
 
         DeliveryPartner singleDriver = new DeliveryPartner(
-                "RIDER-007", "Mohsen", 4.9, new Location(40.7130, -74.0055)
+                "RIDER-007", "Mohsen", 4.9, new Location("",40.7130, -74.0055 )
         );
         List<DeliveryPartner> fleet = List.of(singleDriver);
 
